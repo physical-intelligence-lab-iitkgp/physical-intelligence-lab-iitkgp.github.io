@@ -1,1 +1,1 @@
-# physical-intelligence-lab-kgp.github.io
+# physical-intelligence-lab-iitkgp.github.io
