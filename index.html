@@ -1,268 +1,121 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Physical Intelligence Lab | IIT Kharagpur</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <meta name="description" content="Physical Intelligence Lab at IIT Kharagpur — design, build, control and deploy intelligent robots." />
+  <title>Physical Intelligence Lab | IIT Kharagpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pilab.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body>
+  <header class="cinema-hero" id="top">
+    <video id="heroFilm" class="cinema-film" autoplay muted loop playsinline preload="auto" poster="assets/images/pilab-film-poster.jpg" aria-label="Physical Intelligence Lab film: end-to-end full-stack robotics">
+      <source src="assets/videos/pilab-full-stack-film.mp4" type="video/mp4" />
+    </video>
+    <div class="cinema-top">
+      <a class="cinema-brand" href="index.html" aria-label="Physical Intelligence Lab home">
+        <span class="brand-mark">PI//</span>
+        <span>Physical Intelligence Lab<small>IIT Kharagpur</small></span>
+      </a>
+      <div class="cinema-location">Centre for Interdisciplinary<br />and Convergent Technologies</div>
+    </div>
+    <div class="cinema-bottom cinema-bottom-controls-only">
+      <div class="cinema-controls">
+        <button class="film-replay" id="filmReplay" type="button">Replay film with sound ↗</button>
+        <span class="film-hint">Muted ambient loop · Select to replay once with sound</span>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll to explore the lab</div>
+  </header>
 
-    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-indigo-600 text-white p-2 rounded-lg shadow-sm">
-                        <i class="fa-solid fa-robot text-xl"></i>
-                    </div>
-                    <span class="font-bold text-xl tracking-tight text-slate-900">PILab <span class="text-indigo-600 font-medium text-base">@ IIT KGP</span></span>
-                </div>
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#about" class="text-slate-600 hover:text-indigo-600 font-medium transition">About</a>
-                    <a href="#research" class="text-slate-600 hover:text-indigo-600 font-medium transition">Research</a>
-                    <a href="#hardware" class="text-slate-600 hover:text-indigo-600 font-medium transition">Hardware</a>
-                    <a href="#publications" class="text-slate-600 hover:text-indigo-600 font-medium transition">Publications</a>
-                    <a href="#team" class="text-slate-600 hover:text-indigo-600 font-medium transition">Team</a>
-                    <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 font-medium transition shadow-xs">Join Us</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+  <!-- Navigation appears after the film, then sticks to the top while browsing. -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Physical Intelligence Lab home">
+        <span class="brand-mark">PI//</span>
+        <span>Physical Intelligence Lab<small>IIT Kharagpur</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="lab.html#about">About</a>
+        <a href="lab.html#research">Research</a>
+        <a href="lab.html#equipment">Equipment</a>
+        <a href="lab.html#projects">DIY Projects</a>
+        <a href="lab.html#publications">Publications</a>
+        <a class="nav-cta" href="lab.html#contact">Join the lab ↗</a>
+      </div>
+    </div>
+  </nav>
 
-    <header class="relative bg-slate-900 text-white overflow-hidden py-24 lg:py-32">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(79,70,229,0.15),transparent_50%)]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="lg:w-3/4">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-6">
-                    Centre for Interdisciplinary and Convergent Technologies
-                </span>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
-                    Physical Intelligence <span class="text-indigo-400">Lab</span>
-                </h1>
-                <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mb-8 leading-relaxed">
-                    Bridging the paradigm gap between Vision-Language Models (VLMs) and real-world physical interactions. We focus on multi-agent multimodal robotics, adaptive hardware design, and resilient embodied AI systems.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#research" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium shadow-md transition">Explore Our Research</a>
-                    <a href="#contact" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-6 py-3 rounded-lg font-medium transition">Open Positions</a>
-                </div>
-            </div>
+  <main>
+    <section class="home-intro">
+      <div class="wrap home-intro-grid">
+        <div>
+          <span class="eyebrow">Physical Intelligence Lab · IIT Kharagpur</span>
+          <h2>We make intelligence <em>physical.</em></h2>
+          <p>We move across the whole robotics stack: designing mechanisms, fabricating parts, integrating electronics, developing control systems and building intelligent behaviours. The goal is not just to make a model work on a screen. It is to make a machine work in the world.</p>
+          <a class="btn btn-primary" href="lab.html">Explore the lab <span aria-hidden="true">↗</span></a>
         </div>
-    </header>
-
-    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-            <div class="lg:col-span-1">
-                <h2 class="text-3xl font-bold tracking-tight text-slate-900 border-l-4 border-indigo-600 pl-4">Our Mission</h2>
-                <p class="mt-4 text-slate-600 leading-relaxed">
-                    The Physical Intelligence Lab (PILab) at IIT Kharagpur approaches robotics from an applied, experimental "builder" perspective. We construct tight hardware-software integrations capable of complex open-ended multi-agent tasks across terrestrial, aerial, and aquatic configurations.
-                </p>
-            </div>
-            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-                    <div class="text-indigo-600 mb-4 text-2xl"><i class="fa-solid fa-brain"></i></div>
-                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Multimodal Fusion</h3>
-                    <p class="text-sm text-slate-600">Fusing deep semantic vision-language representation spaces with downstream robotic feature spaces for adaptive control.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-                    <div class="text-indigo-600 mb-4 text-2xl"><i class="fa-solid fa-network-wired"></i></div>
-                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Multi-Agent Systems</h3>
-                    <p class="text-sm text-slate-600">Developing scalable, decentralized communication and optimization frameworks for cooperative autonomous task executions.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-                    <div class="text-indigo-600 mb-4 text-2xl"><i class="fa-solid fa-cubes"></i></div>
-                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Digital Twins & SLAM</h3>
-                    <p class="text-sm text-slate-600">Constructing high-fidelity campus-scale point clouds and submap-fused 3D Gaussian Splatting configurations for intelligent navigation.</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs">
-                    <div class="text-indigo-600 mb-4 text-2xl"><i class="fa-solid fa-microchip"></i></div>
-                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Embodied AI Architectures</h3>
-                    <p class="text-sm text-slate-600">Deploying tiered models connecting deep high-level reasoning to agile low-level micro-controller frequency actuation loop execution.</p>
-                </div>
-            </div>
+        <div class="home-process" aria-label="How we work">
+          <article><b>01 / DESIGN</b><h3>Start with a mechanism</h3><p>CAD, kinematics, mechanisms and hardware architecture.</p></article>
+          <article><b>02 / FABRICATE</b><h3>Make the parts</h3><p>3D printing, machining, assembly and rapid iteration.</p></article>
+          <article><b>03 / CONTROL</b><h3>Close the loop</h3><p>Electronics, sensing, embedded software and feedback.</p></article>
+          <article><b>04 / LEARN</b><h3>Build intelligent behaviour</h3><p>Perception, simulation, learning and real-world deployment.</p></article>
         </div>
+      </div>
     </section>
 
-    <section id="research" class="py-20 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Core Research Thrusts</h2>
-                <p class="mt-4 text-slate-600">Pushing the frontier of Physical AI through coordinated hardware-software co-design initiatives.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <div class="p-6">
-                        <div class="text-xs font-bold tracking-wider uppercase text-indigo-600 mb-2">Perception & Alignment</div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">CoDet Core Optimization</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Developing fine-tuned Vision-Language models by optimizing specialized custom loss function configurations. Our focus includes decreasing text/caption dimensionality down to functional atomic primitives to accelerate continuous video-sequence sequence reasoning.
-                        </p>
-                    </div>
-                    <div class="px-6 pb-6 bg-slate-50 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                        <i class="fa-solid fa-tag mr-1"></i> Computer Vision, Multimodal Alignment
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <div class="p-6">
-                        <div class="text-xs font-bold tracking-wider uppercase text-indigo-600 mb-2">Spatial Intelligence</div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Gaussian Splatting & SLAM</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Generating dense, scalable digital twins using continuous 3D Gaussian Splatting and semantic SLAM pipelines. We implement specialized submap fusion routines to deploy real-time context-aware spatial navigation directly inside high-density point clouds.
-                        </p>
-                    </div>
-                    <div class="px-6 pb-6 bg-slate-50 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                        <i class="fa-solid fa-tag mr-1"></i> 3D Reconstruction, Semantic Mapping
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <div class="p-6">
-                        <div class="text-xs font-bold tracking-wider uppercase text-indigo-600 mb-2">Navigation & Manipulation</div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Long-Horizon Compositional Tasks</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Constructing multi-tier embodied systems where natural language instructions accurately map to unified multi-stage spatial trajectories and robust precision micro-actuation manipulation hooks.
-                        </p>
-                    </div>
-                    <div class="px-6 pb-6 bg-slate-50 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                        <i class="fa-solid fa-tag mr-1"></i> Vision-Language Navigation, Manipulation
-                    </div>
-                </div>
-            </div>
+    <section class="home-links">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Explore PILab</span>
+          <h2>Research is one part of the work. Building is how we learn.</h2>
+          <p>Explore the questions we investigate, the equipment we use and the projects we document for others to reproduce and improve.</p>
         </div>
+        <div class="home-link-grid">
+          <a class="home-link-card" href="lab.html#research"><span class="eyebrow">01 / Research</span><h3>From perception to physical action.</h3><p>Multimodal robotics, spatial intelligence, manipulation and learning for interaction.</p><span class="arrow">Explore research ↗</span></a>
+          <a class="home-link-card" href="lab.html#equipment"><span class="eyebrow">02 / Equipment</span><h3>Tools to think, make and test.</h3><p>AI compute, 3D printing, electronics, motor-control components and experimental hardware.</p><span class="arrow">Explore equipment ↗</span></a>
+          <a class="home-link-card" href="lab.html#projects"><span class="eyebrow">03 / DIY projects</span><h3>Open builds. Real lessons.</h3><p>Demonstrations, build logs, firmware, CAD designs and practical engineering notes.</p><span class="arrow">Explore projects ↗</span></a>
+        </div>
+      </div>
     </section>
 
-    <section id="hardware" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="lg:flex lg:items-center lg:justify-between space-y-8 lg:space-y-0 lg:space-x-12">
-            <div class="lg:w-1/2">
-                <h2 class="text-3xl font-bold tracking-tight text-slate-900 mb-4">Mechatronics & Rapid Prototyping</h2>
-                <p class="text-slate-600 leading-relaxed mb-6">
-                    Our physical testbeds are designed, modeled, and manufactured in-house. We heavily focus on creating customized, efficient kinetic configurations over rigid commercial out-of-the-box hardware templates.
-                </p>
-                <ul class="space-y-3 text-sm text-slate-700">
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-indigo-600 mr-3"></i> <strong>Custom Linkages & Actuators:</strong> Designing 4-servo grippers, 5-bar linkage systems, and 6-DOF/7-DOF manipulator mechanics.</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-indigo-600 mr-3"></i> <strong>Multi-Material Rapid Prototyping:</strong> Utilizing dual-extrusion parameters (PLA, TPU) to prototype high-friction specialized tactile skins.</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-indigo-600 mr-3"></i> <strong>Simulation to Reality (Sim2Real):</strong> Standardizing continuous validation environments using PyBullet, MuJoCo, and detailed Onshape assets.</li>
-                </ul>
-            </div>
-            <div class="lg:w-1/2 grid grid-cols-2 gap-4 bg-slate-900 p-8 rounded-2xl relative overflow-hidden text-white">
-                <div class="absolute inset-0 bg-radial from-indigo-500/10 to-transparent"></div>
-                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-                    <div class="text-3xl font-extrabold text-indigo-400 mb-1">7-DOF</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-wider">Custom Kinematic Arms</div>
-                </div>
-                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-                    <div class="text-3xl font-extrabold text-indigo-400 mb-1">TPU</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-wider">High-Friction Tactile Skins</div>
-                </div>
-                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-                    <div class="text-3xl font-extrabold text-indigo-400 mb-1">SLAM</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-wider">Submap Cloud Fusion</div>
-                </div>
-                <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700">
-                    <div class="text-3xl font-extrabold text-indigo-400 mb-1">VLN</div>
-                    <div class="text-xs text-slate-400 uppercase tracking-wider">Long-Horizon Autonomy</div>
-                </div>
-            </div>
+    <section class="home-spotlight">
+      <div class="wrap home-spotlight-grid">
+        <div>
+          <span class="eyebrow">A small build with a big idea</span>
+          <h2>Turn an ordinary DC motor into a position-controlled actuator.</h2>
+          <p>Our yellow TT motor servo experiment brings together a printed mechanism, potentiometer feedback, an H-bridge and PID control. It is the kind of hands-on learning we want to document and share.</p>
+          <a class="btn btn-primary" href="lab.html#projects">See the build notes ↗</a>
         </div>
+        <img class="spotlight-image" src="assets/images/custom-servo-poster.jpg" alt="PILab custom DC motor servo prototype" loading="lazy" />
+      </div>
     </section>
 
-    <section id="publications" class="py-20 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-end mb-12">
-                <div>
-                    <h2 class="text-3xl font-bold tracking-tight text-slate-900">Selected Publications</h2>
-                    <p class="mt-2 text-slate-600">Core scientific and mechanical research output from our team.</p>
-                </div>
-                <a href="#" class="text-indigo-600 font-semibold hover:text-indigo-700 text-sm flex items-center transition">
-                    View Full Google Scholar <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-                </a>
-            </div>
-
-            <div class="space-y-4">
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold mb-2">Frontiers in Robotics & AI</span>
-                        <h4 class="text-base font-bold text-slate-900">A Modular Vision Language Navigation and Manipulation Framework for Long Horizon Compositional Tasks in Indoor Environment</h4>
-                        <p class="text-xs text-slate-500 mt-1">H. Saha, F. Fotouhi, Q. Liu, S. Sarkar</p>
-                    </div>
-                    <a href="#" class="text-slate-400 hover:text-indigo-600 transition shrink-0"><i class="fa-regular fa-file-pdf text-xl"></i></a>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold mb-2">Energy and Buildings</span>
-                        <h4 class="text-base font-bold text-slate-900">Occupancy sensing in buildings: A review of data analytics approaches</h4>
-                        <p class="text-xs text-slate-500 mt-1">H. Saha, A. R. Florita, G. P. Henze, S. Sarkar</p>
-                    </div>
-                    <a href="#" class="text-slate-400 hover:text-indigo-600 transition shrink-0"><i class="fa-regular fa-file-pdf text-xl"></i></a>
-                </div>
-
-                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold mb-2">Indian Patent</span>
-                        <h4 class="text-base font-bold text-slate-900">Intelligent Biped Mobile Robot to mimic human being</h4>
-                        <p class="text-xs text-slate-500 mt-1">Dr. Dayal Parhi, Dr. Chinmaya Sahu, Dr. Homagni Saha (Patent No. 529812)</p>
-                    </div>
-                    <span class="text-slate-400"><i class="fa-solid fa-certificate text-xl text-amber-500"></i></span>
-                </div>
-            </div>
+    <section class="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <span class="eyebrow">Build with us</span>
+          <h2>Curious minds. Practical ideas. Real robots.</h2>
+          <p>We welcome motivated Ph.D., M.Tech. and undergraduate students interested in robotics, Physical AI, 3D printing, embedded systems and machine learning.</p>
         </div>
+        <div class="home-contact-actions"><a class="btn" href="lab.html#contact">Meet the lab ↗</a><a class="home-contact-email" href="mailto:homagni.saha@atdc.iitkgp.ac.in">homagni.saha@atdc.iitkgp.ac.in</a></div>
+      </div>
     </section>
+  </main>
 
-    <section id="team" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold tracking-tight text-slate-900">Lab Leadership</h2>
-            <p class="mt-4 text-slate-600">Leading interdisciplinary initiatives at the nexus of mechanics and computer vision science.</p>
-        </div>
-
-        <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-            <div class="w-32 h-32 rounded-full bg-slate-200 flex-shrink-0 flex items-center justify-center text-slate-400 text-4xl border-2 border-indigo-600/20">
-                <i class="fa-solid fa-user-tie"></i>
-            </div>
-            <div>
-                <h3 class="text-xl font-bold text-slate-900">Dr. Homagni Saha</h3>
-                <div class="text-sm font-medium text-indigo-600 mb-3">Assistant Professor Grade-I</div>
-                <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                    Dr. Saha heads the Physical Intelligence Lab at the Centre for Interdisciplinary and Convergent Technologies, IIT Kharagpur. He completed his Ph.D. in Mechanical Engineering and Computer Science at Iowa State University, followed by industry positions as a Lead Machine Learning Scientist and Computer Vision Engineer.
-                </p>
-                <div class="flex space-x-4 text-slate-400">
-                    <a href="#" class="hover:text-indigo-600 transition"><i class="fa-brands fa-linkedin text-lg"></i></a>
-                    <a href="#" class="hover:text-indigo-600 transition"><i class="fa-solid fa-graduation-cap text-lg"></i></a>
-                    <a href="#" class="hover:text-indigo-600 transition"><i class="fa-brands fa-github text-lg"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold tracking-tight mb-4">Join Our Research Initiative</h2>
-            <p class="text-slate-400 max-w-2xl mx-auto mb-8 text-sm sm:text-base">
-                We are actively seeking motivated M.Tech, Ph.D., and undergraduate research interns passionate about Physical AI, 3D printing custom robotics, and Vision-Language models.
-            </p>
-            <div class="inline-flex flex-col sm:flex-row gap-4 justify-center items-center p-6 bg-slate-800/60 rounded-xl border border-slate-700 max-w-xl mx-auto text-left">
-                <div class="text-indigo-400 text-2xl hidden sm:block"><i class="fa-solid fa-envelope-open-text"></i></div>
-                <div>
-                    <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Inquiries & Correspondence</div>
-                    <div class="text-base font-medium text-slate-200 mt-0.5">homagni.saha@atdc.iitkgp.ac.in</div>
-                    <div class="text-xs text-slate-500 mt-1">Centre for Interdisciplinary and Convergent Technologies, IIT Kharagpur</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-slate-950 text-slate-500 py-8 border-t border-slate-900 text-center text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div>&copy; 2026 Physical Intelligence Laboratory, IIT Kharagpur. All Rights Reserved.</div>
-            <div class="flex space-x-6">
-                <a href="https://www.linkedin.com/company/physical-intelligence-lab-iit-kharagpur/" target="_blank" class="hover:text-slate-300 transition">LinkedIn Page</a>
-                <a href="https://www.iitkgp.ac.in" target="_blank" class="hover:text-slate-300 transition">IIT Kharagpur</a>
-            </div>
-        </div>
-    </footer>
-
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Physical Intelligence Lab · IIT Kharagpur</div>
+      <div class="footer-links"><a href="https://www.linkedin.com/company/physical-intelligence-lab-iit-kharagpur/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.iitkgp.ac.in" target="_blank" rel="noopener">IIT Kharagpur</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
 </body>
 </html>
