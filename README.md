@@ -6,6 +6,9 @@
 - `lab.html` — the main information page with About, Research, Equipment, DIY Projects, Publications, People and Contact.
 - `assets/videos/pilab-full-stack-film.mp4` — web-optimised approximately 43-second PILab film.
 - `assets/videos/custom-servo-demo.mp4` — the supplied 62-second DC motor servo demonstration embedded in the featured project card.
+- `assets/videos/sawyer-manipulation-demo.mp4` — selected robot-arm manipulation footage.
+- `assets/videos/buggy-platform-demo.mp4` — selected footage of a buggy-style mobile platform.
+- `assets/videos/microduck-sim-to-real.mp4` — selected split-screen simulation/physical-robot footage; visible Pollen Robotics branding is retained.
 - `assets/css/pilab.css` and `assets/js/` — shared styles and scripts.
 
 ## Preview locally
@@ -44,3 +47,13 @@ The Explore the Lab page presents the NVIDIA DGX Spark and Bambu Lab A1 as stand
 Current-student cards are grouped into Master’s, BTP and Ph.D. cohorts. Replace the transparent “profiles to be added” placeholders with student names, research areas, year and optional profile links when those details are ready to publish.
 
 The lab contact email is explicitly displayed as `homagni.saha@atdc.iitkgp.ac.in`.
+
+
+## v6 content update
+
+- Homepage film: three selected clips are inserted into the robot-motion sequence: robot-arm manipulation, a buggy-style mobile platform, and a simulation-to-physical-robot demonstration. The original film soundtrack and end card are retained.
+- Rolling Ph.D. admissions banner links to the official IIT Kharagpur page: https://www.iitkgp.ac.in/rolling-phd-admission.
+- Publications: 20 Google Scholar-listed works supplied by the lab lead are grouped into journal articles, conference/workshop papers, and other scholarly outputs. Supplied citation counts are labelled as a snapshot and may change.
+- Teaching: seven unique course codes/titles are listed for Autumn 2026–2027; student hours and workload details are intentionally omitted.
+- Current students: BTP student Ajsal Ali and Ph.D. student Sukanya Saha are listed with supplied programme/research details. Master’s cohort remains ready for future entries.
+- `my_buggy2.mp4` was not present at the supplied mounted path during this build and is therefore not included.

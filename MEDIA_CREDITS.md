@@ -25,3 +25,14 @@ Pexels license: https://www.pexels.com/legal-pages/license/
 - Prefer locally hosted 720p/1080p versions with reasonable bitrates for the hero; keep the hero reel muted and short.
 - Review every downloaded clip before public release. Avoid any shot that unintentionally shows identifiable faces, third-party logos, brand endorsement, or misleading depictions of PILab equipment.
 - The AI network and reward-curve overlay is a visual metaphor for the research workflow; it is not presented as a screenshot or result from a specific experiment.
+
+
+## Additional footage supplied for the v6 update
+
+The following short selections were made from videos uploaded in the conversation by the lab lead:
+
+- `my_buggy1.mp4` → `assets/videos/buggy-platform-demo.mp4` (selected mobile-platform footage).
+- `sawyer_turtlebot_control.mp4` → `assets/videos/sawyer-manipulation-demo.mp4` (selected robot-arm manipulation footage).
+- `microduck_advert.mp4` → `assets/videos/microduck-sim-to-real.mp4` (selected simulation/physical-robot footage). The source clip visibly carries Pollen Robotics branding and a pollen-robotics.com URL; that branding has not been removed. Confirm permission to redistribute this clip on a public website before deployment, or replace it with lab-recorded footage.
+
+`my_buggy2.mp4` was listed among the uploads but was not available at its supplied runtime path during editing, so it was not processed.

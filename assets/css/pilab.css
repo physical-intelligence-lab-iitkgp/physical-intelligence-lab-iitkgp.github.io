@@ -475,3 +475,57 @@ body { overflow-x: hidden; }
 
 /* Keep the film itself clean: its embedded lower-third captions carry the story. */
 .cinema-bottom-controls-only { justify-content:flex-end; }
+
+
+/* ---------- v6 additions: admissions, full scholarship record, teaching, student profiles, video projects ---------- */
+.admissions-banner { position:relative; overflow:hidden; color:#f6f8f4; background:linear-gradient(112deg,#14242c 0%,#20363c 54%,#314b32 100%); border-top:1px solid rgba(198,243,107,.22); border-bottom:1px solid rgba(198,243,107,.28); }
+.admissions-banner::after { content:""; position:absolute; right:-70px; top:-160px; width:470px; height:470px; border:1px solid rgba(198,243,107,.16); border-radius:50%; box-shadow:0 0 0 36px rgba(198,243,107,.025),0 0 0 78px rgba(198,243,107,.02); pointer-events:none; }
+.admissions-banner-home { padding:42px 0; }
+.admissions-banner-lab { padding:38px 0; }
+.admissions-inner { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:34px; }
+.admissions-copy { max-width:760px; }
+.admissions-copy .eyebrow { color:var(--lime); }
+.admissions-copy h2 { margin:8px 0 8px; color:#fff; font-size:clamp(1.65rem,3.2vw,2.55rem); line-height:1.05; letter-spacing:-.055em; }
+.admissions-copy p { margin:0; max-width:700px; color:#c7d1cc; font-size:.9rem; }
+.admissions-action { display:inline-flex; align-items:center; justify-content:center; gap:13px; flex:0 0 auto; min-height:52px; padding:0 20px; border-radius:7px; color:var(--ink); background:var(--lime); font-size:.76rem; font-weight:900; box-shadow:0 10px 30px rgba(0,0,0,.16); transition:transform .2s ease,background .2s ease; }
+.admissions-action:hover { transform:translateY(-2px); background:#d5ff83; }
+.publication-group { margin-top:34px; }
+.publication-group-title { display:flex; align-items:center; gap:12px; margin:0 0 10px; padding-bottom:12px; border-bottom:1px solid #cfd7d0; color:var(--ink); font-size:1.05rem; letter-spacing:-.025em; }
+.publication-group-title span { display:inline-grid; place-items:center; min-width:27px; height:24px; padding:0 7px; border-radius:5px; color:#617b39; background:#e9f0df; font: .62rem 'DM Mono',monospace; }
+.publication-full { grid-template-columns:145px minmax(0,1fr) 105px; align-items:start; padding:21px 0; }
+.publication-full .publication-type { padding-top:4px; }
+.publication-main { min-width:0; }
+.publication-full h3 { font-size:.94rem; }
+.publication-full .publication-authors { margin:4px 0 4px; }
+.publication-venue { color:#748079; font-size:.72rem; margin:0; }
+.publication-meta { display:flex; justify-content:flex-end; align-items:center; gap:10px; }
+.pub-citations { color:#75836e; font: .58rem 'DM Mono',monospace; white-space:nowrap; }
+.scholar-profile-link { color:#668b2c; font-weight:800; white-space:nowrap; }
+.scholar-profile-link:hover { text-decoration:underline; }
+.citation-note { margin:20px 0 0; color:#7a857d; font-size:.68rem; }
+.teaching { background:#f0f3ed; }
+.course-list { overflow:hidden; border:1px solid #d2d9cf; border-radius:13px; background:#fff; box-shadow:var(--shadow); }
+.course-row { display:grid; grid-template-columns:145px minmax(0,1fr) 150px; gap:18px; align-items:center; padding:16px 20px; border-bottom:1px solid #e5eae2; font-size:.82rem; }
+.course-row:last-child { border-bottom:0; }
+.course-header { color:#78847a; background:#f7f9f5; font: .62rem 'DM Mono',monospace; letter-spacing:.08em; }
+.course-code { color:#739b36; font: .72rem 'DM Mono',monospace; }
+.course-row strong { color:var(--ink); font-weight:750; }
+.course-term { color:#77837a; font-size:.7rem; text-align:right; white-space:nowrap; }
+.student-group-populated { background:linear-gradient(145deg,#fff,#f5f8f0); }
+.student-profile-name { margin:16px 0 3px; color:var(--ink); font-size:1.15rem; font-weight:900; letter-spacing:-.035em; }
+.student-profile-meta { color:#718078; font: .63rem 'DM Mono',monospace; line-height:1.7; }
+.student-research-label { margin:17px 0 4px !important; color:#839087 !important; font: .58rem 'DM Mono',monospace !important; letter-spacing:.1em; }
+.student-thesis-title { min-height:0 !important; margin:4px 0 0 !important; color:#33433b !important; font-size:.83rem !important; line-height:1.55; font-weight:750; }
+.project-video-card .project-media video { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; background:#071017; }
+.project-video-card .project-media::before { z-index:2; pointer-events:none; }
+.project-video-card .media-caption { z-index:3; text-shadow:0 2px 8px #000; pointer-events:none; }
+@media(max-width:760px) {
+ .admissions-inner { align-items:flex-start; flex-direction:column; gap:20px; }
+ .admissions-action { width:100%; }
+ .publication-full { grid-template-columns:1fr auto; gap:7px 12px; }
+ .publication-full .publication-type { grid-column:1/-1; }
+ .publication-meta { grid-column:2; grid-row:2/4; flex-direction:column; align-items:flex-end; }
+ .course-row { grid-template-columns:90px minmax(0,1fr); gap:5px 12px; padding:14px; }
+ .course-header { display:none; }
+ .course-term { grid-column:2; text-align:left; }
+}
