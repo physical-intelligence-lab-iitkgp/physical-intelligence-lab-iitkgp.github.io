@@ -36,3 +36,9 @@ The following short selections were made from videos uploaded in the conversatio
 - `microduck_advert.mp4` → `assets/videos/microduck-sim-to-real.mp4` (selected simulation/physical-robot footage). The source clip visibly carries Pollen Robotics branding and a pollen-robotics.com URL; that branding has not been removed. Confirm permission to redistribute this clip on a public website before deployment, or replace it with lab-recorded footage.
 
 `my_buggy2.mp4` was listed among the uploads but was not available at its supplied runtime path during editing, so it was not processed.
+
+
+## Lab-supplied project footage
+
+- `assets/videos/bldc-joint-v1.mp4` — supplied by the Physical Intelligence Lab for the BLDC Robot Joint V1 build article.
+- `assets/images/bldc-joint-v1-poster.jpg` — frame extracted from the lab-supplied BLDC joint demonstration.

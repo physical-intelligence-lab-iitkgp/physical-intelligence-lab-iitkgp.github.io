@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <meta name="description" content="PILab BLDC Robot Joint V1: a 3D-printed planetary actuator with ESP32 field-oriented control, magnetic position feedback and impedance-style behaviour." />
+  <title>BLDC Robot Joint V1 | Physical Intelligence Lab, IIT Kharagpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pilab.css" />
+</head>
+<body id="top">
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="Physical Intelligence Lab home"><span class="brand-mark">PI//</span><span>Physical Intelligence Lab<small>IIT Kharagpur</small></span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a><a href="lab.html#about">About</a><a href="lab.html#research">Research</a><a href="lab.html#equipment">Equipment</a><a href="lab.html#projects">DIY Projects</a><a class="nav-cta" href="lab.html#contact">Join the lab ↗</a>
+      </div>
+    </div>
+  </nav>
+  <header class="page-banner project-detail-banner">
+    <div class="wrap">
+      <a class="project-breadcrumb" href="lab.html#projects">← Back to DIY projects</a>
+      <span class="eyebrow">PILAB BUILD LOG · BLDC ACTUATION · V1</span>
+      <h1>A low-cost BLDC robot joint, built from scratch.</h1>
+      <p>A three-week hardware sprint bringing together a brushless outrunner, a 3D-printed planetary transmission, field-oriented control and position feedback.</p>
+      <div class="project-detail-pills"><span>Approx. 3-week build</span><span>3D-printed 5:1 planetary stage</span><span>ESP32 · SimpleFOC</span><span>Position + impedance-style demos</span></div>
+    </div>
+  </header>
+  <main>
+    <section class="section project-detail-main">
+      <div class="wrap">
+        <div class="project-detail-video-wrap">
+          <video class="project-detail-video" controls playsinline preload="metadata" poster="assets/images/bldc-joint-v1-poster.jpg" aria-label="Full demonstration of the PILab BLDC robot joint V1"><source src="assets/videos/bldc-joint-v1.mp4" type="video/mp4" /></video>
+          <p class="project-video-caption">BLDC Robot Joint · V1 — mechanism, controller integration, position control and impedance-style response.</p>
+        </div>
+        <div class="project-detail-grid">
+          <article class="project-detail-copy">
+            <span class="eyebrow">01 / THE BUILD</span>
+            <h2>From a bare outrunner to a controllable joint.</h2>
+            <p>This prototype explores a compact, low-cost robotic joint built around a RIDEN 5010 360KV brushless outrunner. A custom 3D-printed planetary stage provides mechanical reduction, while an ESP32-based SimpleFOC setup drives the motor and closes the position-feedback loop.</p>
+            <p>The demonstration was completed in approximately three weeks. It shows the progression from the printed transmission and electronics integration to commanded joint motion and a compliant, spring-like interaction mode.</p>
+            <h3>Mechanical transmission</h3>
+            <p>The first reduction stage is a 3D-printed 5:1 planetary gearbox, with a sun gear, planet gears and ring gear. The motor and gearbox are packaged into a compact joint housing with an output arm for testing.</p>
+            <h3>Control and feedback</h3>
+            <p>SimpleFOC firmware runs on an ESP32. Two IBT-2 half-bridge modules are configured as a three-phase inverter. An AS5600 magnetic encoder provides joint-angle feedback, while ACS712 sensors monitor current on two phases.</p>
+            <h3>What the video demonstrates</h3>
+            <ul class="project-detail-list">
+              <li><strong>Closed-loop position control:</strong> joint-angle commands are sent over serial and the actuator moves between setpoints.</li>
+              <li><strong>Impedance / spring mode:</strong> the arm yields when pushed, pushes back, and returns when released.</li>
+              <li><strong>End-to-end integration:</strong> a custom printed mechanism, motor drive electronics, sensing and control are demonstrated together.</li>
+            </ul>
+          </article>
+          <aside class="project-spec-panel">
+            <span class="eyebrow">SYSTEM AT A GLANCE</span>
+            <h3>V1 architecture</h3>
+            <div class="project-spec-row"><span>Motor</span><strong>RIDEN 5010 · 360KV BLDC outrunner</strong></div>
+            <div class="project-spec-row"><span>Transmission</span><strong>3D-printed 5:1 planetary stage</strong></div>
+            <div class="project-spec-row"><span>Controller</span><strong>ESP32 · SimpleFOC</strong></div>
+            <div class="project-spec-row"><span>Inverter</span><strong>Two IBT-2 half-bridges configured as a 3-phase inverter</strong></div>
+            <div class="project-spec-row"><span>Position feedback</span><strong>AS5600 magnetic encoder</strong></div>
+            <div class="project-spec-row"><span>Current sensing</span><strong>ACS712 on two phases</strong></div>
+            <div class="project-spec-row"><span>Build timeline</span><strong>Approximately three weeks</strong></div>
+            <p class="project-spec-note">Configuration details are transcribed from the project demonstration. Electrical ratings, thermal limits, torque, speed and repeatability have not been published here.</p>
+          </aside>
+        </div>
+        <section class="project-next-iteration">
+          <span class="eyebrow">NEXT ITERATION</span>
+          <h2>Scaling the transmission for a multi-joint arm.</h2>
+          <p>The video points to a future 125:1 stacked planetary transmission for a research-grade 6-DOF arm. This is presented as the next development direction, not as a performance result from the V1 joint.</p>
+        </section>
+        <section class="project-reproducibility">
+          <span class="eyebrow">REPRODUCIBILITY PACK</span>
+          <h2>Build files will follow.</h2>
+          <p>CAD, firmware, wiring diagrams, bill of materials and tuning notes can be added here once the design files and implementation are cleaned up for release. No download links are advertised until those resources are ready.</p>
+          <div class="project-detail-actions"><a class="btn btn-primary" href="lab.html#projects">Back to DIY projects ↗</a><a class="project-email-link" href="mailto:homagni.saha@atdc.iitkgp.ac.in">Contact the lab ↗</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><div>© 2026 Physical Intelligence Lab · IIT Kharagpur</div><div class="footer-links"><a href="index.html">Home</a><a href="lab.html#projects">DIY Projects</a><a href="mailto:homagni.saha@atdc.iitkgp.ac.in">Email the lab</a><a href="#top">Back to top ↑</a></div></div></footer>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

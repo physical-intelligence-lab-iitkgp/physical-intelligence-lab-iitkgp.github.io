@@ -1,10 +1,13 @@
-# Physical Intelligence Lab — two-page website
+# Physical Intelligence Lab — website
 
 ## Structure
 
 - `index.html` — cinematic landing page. The lab film plays muted in an ambient infinite loop. Clicking the film or its replay button restarts it with sound and plays it once; it then freezes on the final frame. Clicking again replays it once more.
 - `lab.html` — the main information page with About, Research, Equipment, DIY Projects, Publications, People and Contact.
+- `bldc-joint-v1.html` — a dedicated build article for the BLDC Robot Joint V1.
 - `assets/videos/pilab-full-stack-film.mp4` — web-optimised approximately 43-second PILab film.
+- `assets/videos/bldc-joint-v1.mp4` — the 63-second BLDC Robot Joint V1 demonstration.
+- `assets/images/bldc-joint-v1-poster.jpg` — poster frame for the BLDC joint video.
 - `assets/videos/custom-servo-demo.mp4` — the supplied 62-second DC motor servo demonstration embedded in the featured project card.
 - `assets/videos/sawyer-manipulation-demo.mp4` — selected robot-arm manipulation footage.
 - `assets/videos/buggy-platform-demo.mp4` — selected footage of a buggy-style mobile platform.
@@ -20,7 +23,7 @@ Keep the folder structure intact. Open `index.html` in a browser, or serve the f
 1. Create a public GitHub repository for the website.
 2. Upload the contents of this folder (not the enclosing folder itself) to the repository root.
 3. In repository Settings → Pages, choose deploy from the `main` branch and `/ (root)`.
-4. GitHub Pages will publish `index.html` as the homepage. `lab.html` is the second page.
+4. GitHub Pages will publish `index.html` as the homepage. `lab.html` is the main lab information page; `bldc-joint-v1.html` is a dedicated project article linked from the DIY Projects section and homepage spotlight.
 
 All links and asset paths are relative, so the site also works when hosted under a repository subpath.
 
@@ -57,3 +60,12 @@ The lab contact email is explicitly displayed as `homagni.saha@atdc.iitkgp.ac.in
 - Teaching: seven unique course codes/titles are listed for Autumn 2026–2027; student hours and workload details are intentionally omitted.
 - Current students: BTP student Ajsal Ali and Ph.D. student Sukanya Saha are listed with supplied programme/research details. Master’s cohort remains ready for future entries.
 - `my_buggy2.mp4` was not present at the supplied mounted path during this build and is therefore not included.
+
+
+## BLDC Robot Joint V1 addition
+
+- Added a featured BLDC actuator project card to `lab.html` with an embedded demonstration and a link to `bldc-joint-v1.html`.
+- Added a homepage spotlight for the latest BLDC joint build.
+- Added the supplied 720p demonstration video and a poster frame under `assets/`.
+- The article documents only the implementation and behaviours shown in the supplied demonstration: RIDEN 5010 360KV outrunner, 3D-printed 5:1 planetary stage, ESP32 with SimpleFOC, two IBT-2 half-bridges configured as a three-phase inverter, AS5600 magnetic encoder, ACS712 current sensing on two phases, serial setpoint position control and impedance/spring mode.
+- The 125:1 stacked planetary transmission is described as a next-iteration direction, not as a completed V1 result. CAD, firmware and wiring download links are not advertised until the release package is ready.
